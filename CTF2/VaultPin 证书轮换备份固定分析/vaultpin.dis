@@ -1,0 +1,103 @@
+VaultPin VP-1 — pseudo-assembly listing
+Engine: com.example.vault pin gate (obfuscated release build)
+Format: one instruction per code word; code targets are instruction indices.
+Memory: byte-addressed; 32-bit words are stored big-endian.
+Registers: r0-r7, 32-bit, wrapping.
+
+ISA
+  LDI rd, imm        rd = imm
+  MOV rd, rs         rd = rs
+  LDW rd, [rs+off]   rd = 32-bit big-endian word at rs+off
+  LDB rd, [rs+off]   rd = zero-extended byte at rs+off
+  ADD rd, rs         rd = rd + rs
+  SUB rd, rs         rd = rd - rs
+  AND rd, rs         rd = rd & rs
+  XOR rd, rs         rd = rd ^ rs
+  SHL rd, n          rd = rd << n
+  SHR rd, n          rd = rd >> n
+  CMP rd, rs         flags = signed compare of rd and rs
+  JMP/JZ/JNZ/JLT/JGT target
+  OUTB rd            emit (rd & 0xFF) as one byte
+  HALT
+
+Listing
+0x00  LDI r7, 0
+0x01  LDW r0, [r7+0x04]
+0x02  CMP r0, r7
+0x03  JNZ 0x4D
+0x04  LDW r1, [r7+0x68]
+0x05  CMP r1, r7
+0x06  JNZ 0x0C
+0x07  LDW r1, [r7+0x64]
+0x08  SHL r1, 4
+0x09  LDI r2, 0x040
+0x0A  ADD r1, r2
+0x0B  LDW r1, [r1+8]
+0x0C  CMP r1, r7
+0x0D  JZ 0x4F
+0x0E  LDW r2, [r7+0x18]
+0x0F  LDW r3, [r7+0x00]
+0x10  CMP r2, r3
+0x11  JLT 0x4F
+0x12  LDI r2, 0
+0x13  LDW r3, [r7+0x14]
+0x14  LDI r4, 0x070
+0x15  LDI r5, 0
+0x16  CMP r2, r3
+0x17  JZ 0x36
+0x18  MOV r0, r2
+0x19  SHL r0, 5
+0x1A  MOV r1, r2
+0x1B  SHL r1, 2
+0x1C  ADD r0, r1
+0x1D  ADD r0, r4
+0x1E  LDW r1, [r0+0x00]
+0x1F  LDW r6, [r7+0x0C]
+0x20  CMP r1, r6
+0x21  JNZ 0x33
+0x22  LDW r1, [r0+0x04]
+0x23  LDW r6, [r7+0x00]
+0x24  CMP r1, r6
+0x25  JGT 0x33
+0x26  LDW r1, [r0+0x08]
+0x27  CMP r6, r1
+0x28  JGT 0x33
+0x29  LDW r1, [r0+0x0C]
+0x2A  LDI r6, 1
+0x2B  CMP r1, r6
+0x2C  JNZ 0x33
+0x2D  LDW r1, [r0+0x10]
+0x2E  CMP r1, r6
+0x2F  JNZ 0x33
+0x30  MOV r5, r0
+0x31  LDI r6, 20
+0x32  ADD r5, r6
+0x33  LDI r6, 1
+0x34  ADD r2, r6
+0x35  JMP 0x16
+0x36  CMP r5, r7
+0x37  JZ 0x4F
+0x38  LDI r2, 0
+0x39  LDI r3, 16
+0x3A  LDI r4, 0x0C0
+0x3B  CMP r2, r3
+0x3C  JZ 0x4C
+0x3D  MOV r0, r5
+0x3E  ADD r0, r2
+0x3F  LDB r1, [r0+0x00]
+0x40  MOV r6, r1
+0x41  SHR r6, 4
+0x42  ADD r6, r4
+0x43  LDB r6, [r6+0x00]
+0x44  OUTB r6
+0x45  AND r1, 15
+0x46  ADD r1, r4
+0x47  LDB r1, [r1+0x00]
+0x48  OUTB r1
+0x49  LDI r6, 1
+0x4A  ADD r2, r6
+0x4B  JMP 0x3B
+0x4C  HALT
+0x4D  LDI r5, 0x2C
+0x4E  JMP 0x36
+0x4F  HALT

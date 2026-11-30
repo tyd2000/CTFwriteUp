@@ -1,0 +1,64 @@
+# VaultPin data-segment image (symbolized build artifact)
+# Loaded at VM reset. .word values are stored big-endian, 4 bytes each.
+# .org takes a byte offset.
+
+.org 0x000
+hdr_now:      .word 20261130
+hdr_flags:    .word 0
+hdr_sdk:      .word 34
+hdr_scope:    .word 2
+hdr_cfg_n:    .word 3
+hdr_slot_n:   .word 2
+hdr_exp:      .word 20280101
+pin_ref:
+    .word 0x3c5e7a91
+    .word 0xb2d4f608
+    .word 0x1e2a4c6f
+    .word 0x8b0d3e57
+aux_ref:
+    .word 0xdeadbeef
+    .word 0x00112233
+    .word 0x44556677
+    .word 0x8899aabb
+
+.org 0x040
+cfg_a:
+    .word 0
+    .word -1
+    .word 0
+    .word 1
+cfg_b:
+    .word 1
+    .word -1
+    .word 1
+    .word 0
+cfg_c:
+    .word 2
+    .word 1
+    .word 0
+    .word 0
+
+.org 0x070
+slot0:
+    .word 2
+    .word 20240101
+    .word 20260101
+    .word 1
+    .word 1
+    .word 0x3c5e7a91
+    .word 0xb2d4f608
+    .word 0x1e2a4c6f
+    .word 0x8b0d3e57
+slot1:
+    .word 2
+    .word 20260101
+    .word 20280101
+    .word 1
+    .word 1
+    .word 0x9f3a7c21
+    .word 0xd4e8b650
+    .word 0x1a2c3d4e
+    .word 0x5f607182
+
+.org 0x0C0
+hex_tab: .ascii "0123456789abcdef"

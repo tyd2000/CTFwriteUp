@@ -1,0 +1,18 @@
+VaultPin 构建残留物 —— 只读证据包
+
+背景
+com.example.vault 的发布构建把证书固定校验搬进了一个自研的加固虚拟机。
+构建服务器迁移后，原始源码与符号丢失，只剩两件可读残留：
+  - vaultpin.dis  该虚拟机的伪汇编清单
+  - pinset.data   同一次构建的数据段镜像（.org/.word 文本形式）
+另附构建元数据摘要：targetSdk=34, android:debuggable="false",
+android:networkSecurityConfig="@xml/network_security_config"。
+
+事件
+api.example.com 的服务器证书已完成轮换。旧构建在轮换后开始拒绝新证书，
+运维需要在下一版配置里补上一个新的备份固定令牌。
+
+任务
+离线还原该引擎在 api.example.com 上实际生效的固定令牌。
+提交格式：flag{32 个小写十六进制字符}
+不需要模拟器、网络、代理或设备；仅凭附件即可完成。
